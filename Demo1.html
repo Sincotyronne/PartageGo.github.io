@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PartageGo - La plateforme de covoiturage innovante, sécurisée et économique au Canada">
+    <title>PartageGo | Covoiturage Nouvelle Génération</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #06d6a0;
+            --warning: #ffd166;
+            --dark: #1a1a2e;
+            --darker: #0f0f1a;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --white: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.15);
+            --shadow-glow: 0 0 40px rgba(67, 97, 238, 0.3);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-hero: linear-gradient(135deg, rgba(67,97,238,0.95), rgba(114,9,183,0.95)), url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 999px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== UTILITIES ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: var(--gradient-primary);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .badge-accent {
+            background: rgba(247, 37, 133, 0.1);
+            color: var(--accent);
+        }
+
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--darker);
+        }
+
+        .section-title p {
+            font-size: 1.125rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER & NAV ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 12px 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+            border-radius: var(--radius-full);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 12px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--gradient-hero);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at bottom, rgba(114,9,183,0.2), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+            color: var(--white);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 40px;
+            max-width: 550px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-cta .btn {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+        }
+
+        .hero-cta .btn-outline {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .hero-cta .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .hero-visual {
+            position: absolute;
+            right: -10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 55%;
+            max-width: 700px;
+            display: none;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .feature-card:nth-child(2) .feature-icon { background: rgba(114, 9, 183, 0.1); color: var(--secondary); }
+        .feature-card:nth-child(3) .feature-icon { background: rgba(6, 214, 160, 0.1); color: var(--success); }
+        .feature-card:nth-child(4) .feature-icon { background: rgba(247, 37, 133, 0.1); color: var(--accent); }
+
+        .feature-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--darker);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* ===== HOW IT WORKS ===== */
+        .steps {
+            background: var(--light);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: var(--gradient-primary);
+            z-index: 0;
+            display: none;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            box-shadow: var(--shadow-glow);
+            position: relative;
+        }
+
+        .step-number::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            animation: pulse 2s infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .step h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--darker);
+        }
+
+        .step p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* ===== OFFER BANNER ===== */
+        .offer-banner {
+            background: var(--gradient-primary);
+            padding: 60px 0;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .offer-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .offer-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            background: rgba(255,255,255,0.2);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .offer-banner h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .offer-banner p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 32px;
+        }
+
+        .offer-banner .btn {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .offer-banner .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        /* ===== SECURITY SECTION ===== */
+        .security {
+            background: var(--white);
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .security-content h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--darker);
+        }
+
+        .security-content p {
+            color: var(--gray);
+            margin-bottom: 32px;
+            font-size: 1.05rem;
+        }
+
+        .security-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .security-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(6, 214, 160, 0.1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--success);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .security-item h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--darker);
+        }
+
+        .security-item p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .security-visual {
+            position: relative;
+        }
+
+        .security-card {
+            background: var(--light);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--light-gray);
+        }
+
+        .security-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .security-card-header i {
+            color: var(--success);
+            font-size: 1.5rem;
+        }
+
+        .security-card-header h4 {
+            font-weight: 600;
+            color: var(--darker);
+        }
+
+        .verification-list {
+            list-style: none;
+        }
+
+        .verification-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--light-gray);
+            font-size: 0.95rem;
+        }
+
+        .verification-list li:last-child {
+            border-bottom: none;
+        }
+
+        .verification-list i {
+            color: var(--success);
+            font-size: 1.1rem;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: var(--light);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--light-gray);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-info h4 {
+            font-weight: 600;
+            color: var(--darker);
+        }
+
+        .testimonial-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .testimonial-rating {
+            color: var(--warning);
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card p {
+            color: var(--gray);
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: var(--darker);
+            color: var(--white);
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-section .btn {
+            padding: 18px 48px;
+            font-size: 1.1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.8);
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-column ul a:hover {
+            color: var(--white);
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer-bottom a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 1024px) {
+            .hero-visual {
+                display: block;
+            }
+            .steps-container::before {
+                display: block;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+            .security-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 24px;
+                gap: 16px;
+                box-shadow: var(--shadow-md);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .nav-cta {
+                display: none;
+            }
+            .hero {
+                text-align: center;
+                padding-top: 100px;
+            }
+            .hero-content {
+                margin: 0 auto;
+            }
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .hero-cta {
+                justify-content: center;
+            }
+            .hero-stats {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .section {
+                padding: 70px 0;
+            }
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .animate-delay-1 { animation-delay: 0.1s; }
+        .animate-delay-2 { animation-delay: 0.2s; }
+        .animate-delay-3 { animation-delay: 0.3s; }
+        .animate-delay-4 { animation-delay: 0.4s; }
+
+        /* ===== ACCESSIBILITY ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus styles for accessibility */
+        a:focus, button:focus {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    PartageGo
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#features">Fonctionnalités</a></li>
+                    <li><a href="#how-it-works">Comment ça marche</a></li>
+                    <li><a href="#security">Sécurité</a></li>
+                    <li><a href="#testimonials">Témoignages</a></li>
+                </ul>
+                
+                <div class="nav-cta">
+                    <a href="#" class="btn btn-outline">Connexion</a>
+                    <a href="#" class="btn">S'inscrire</a>
+                </div>
+                
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content animate">
+                <div class="hero-badge">
+                    <i class="fas fa-gift"></i>
+                    <span>0$ de frais pendant 6 mois • Offre de lancement</span>
+                </div>
+                <h1>Voyagez <span class="text-gradient">intelligent</span>, économisez ensemble</h1>
+                <p>PartageGo révolutionne le covoiturage au Canada avec une plateforme sécurisée, intuitive et 100% dédiée à vos trajets quotidiens et longue distance.</p>
+                <div class="hero-cta">
+                    <a href="#" class="btn">
+                        <i class="fas fa-rocket"></i>
+                        Commencer gratuitement
+                    </a>
+                    <a href="#how-it-works" class="btn btn-outline">
+                        <i class="fas fa-play-circle"></i>
+                        Voir la démo
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">50K+</span>
+                        <span class="stat-label">Utilisateurs actifs</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">99.8%</span>
+                        <span class="stat-label">Satisfaction</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">24/7</span>
+                        <span class="stat-label">Support dédié</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                 alt="Application PartageGo sur smartphone" 
+                 loading="lazy">
+        </div>
+    </section>
+
+    <!-- ===== FEATURES SECTION ===== -->
+    <section class="section features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pourquoi choisir <span class="text-gradient">PartageGo</span> ?</h2>
+                <p>Une expérience de covoiturage repensée pour répondre à tous vos besoins, en toute simplicité.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card animate">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Facilité d'utilisation</h3>
+                    <p>Créez ou rejoignez un trajet en moins de 60 secondes. Interface intuitive conçue pour tous, sans courbe d'apprentissage.</p>
+                </div>
+                
+                <div class="feature-card animate animate-delay-1">
+                    <div class="feature-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3>Filtres intelligents</h3>
+                    <p>Trouvez le trajet parfait : filtrez par date, heure, lieu, prix, préférences du conducteur, et bien plus encore.</p>
+                </div>
+                
+                <div class="feature-card animate animate-delay-2">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Sécurité maximale</h3>
+                    <p>Vérification d'identité, notation en temps réel, assurance incluse et support 24/7 pour voyager l'esprit tranquille.</p>
+                </div>
+                
+                <div class="feature-card animate animate-delay-3">
+                    <div class="feature-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Paiement sécurisé</h3>
+                    <p>Transactions chiffrées, conformité PCI DSS, et 0$ de frais pendant 6 mois. Paiement par carte ou portefeuille numérique.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section steps" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>Comment ça <span class="text-gradient">marche</span> ?</h2>
+                <p>Rejoindre PartageGo et commencer à covoiturer n'a jamais été aussi simple.</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step animate">
+                    <div class="step-number">1</div>
+                    <h3>Inscription gratuite</h3>
+                    <p>Créez votre compte en 30 secondes avec votre email ou vos réseaux sociaux. Vérification rapide et sécurisée.</p>
+                </div>
+                
+                <div class="step animate animate-delay-1">
+                    <div class="step-number">2</div>
+                    <h3>Publiez ou cherchez</h3>
+                    <p>Proposez un trajet ou explorez les offres disponibles près de chez vous grâce à nos filtres intelligents.</p>
+                </div>
+                
+                <div class="step animate animate-delay-2">
+                    <div class="step-number">3</div>
+                    <h3>Confirmez & payez</h3>
+                    <p>Échangez avec votre conducteur/passager, confirmez le trajet et effectuez un paiement 100% sécurisé.</p>
+                </div>
+                
+                <div class="step animate animate-delay-3">
+                    <div class="step-number">4</div>
+                    <h3>Voyagez sereinement</h3>
+                    <p>Profitez de votre trajet, notez votre expérience et accumulez des avantages pour vos prochains voyages.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== OFFER BANNER ===== -->
+    <section class="offer-banner">
+        <div class="container">
+            <div class="offer-content">
+                <div class="offer-badge">
+                    <i class="fas fa-star"></i> Offre de lancement exclusive
+                </div>
+                <h2>0$ de frais pendant 6 mois</h2>
+                <p>Profitez de PartageGo sans aucun frais de service pendant les 6 premiers mois. Aucune carte requise pour commencer.</p>
+                <a href="#" class="btn">
+                    <i class="fas fa-user-plus"></i>
+                    Créer mon compte gratuit
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECURITY SECTION ===== -->
+    <section class="section security" id="security">
+        <div class="container">
+            <div class="security-grid">
+                <div class="security-content animate">
+                    <h2>Votre sécurité, <span class="text-gradient">notre priorité</span></h2>
+                    <p>Chez PartageGo, nous mettons en place des mesures de sécurité rigoureuses pour protéger chaque utilisateur, à chaque étape de son trajet.</p>
+                    
+                    <div class="security-features">
+                        <div class="security-item">
+                            <div class="security-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div>
+                                <h4>Vérification d'identité</h4>
+                                <p>Validation des pièces d'identité et des permis de conduire via des partenaires certifiés.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div>
+                                <h4>Paiements chiffrés</h4>
+                                <p>Conformité PCI DSS, chiffrement SSL/TLS et authentification à deux facteurs.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-icon">
+                                <i class="fas fa-shield-check"></i>
+                            </div>
+                            <div>
+                                <h4>Assurance incluse</h4>
+                                <p>Couverture d'assurance responsabilité civile pour tous les trajets effectués via la plateforme.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div>
+                                <h4>Support 24/7</h4>
+                                <p>Équipe dédiée disponible en temps réel pour toute question ou situation d'urgence.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="security-visual animate animate-delay-1">
+                    <div class="security-card">
+                        <div class="security-card-header">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>Conformité Canadienne</h4>
+                        </div>
+                        <ul class="verification-list">
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Loi sur la protection des renseignements personnels (LPRPDE)</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Règlementation FINTRAC pour les transactions</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Normes PCI DSS niveau 1 pour les paiements</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Chiffrement AES-256 des données sensibles</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>Audit de sécurité trimestriel par tiers indépendant</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ce que disent nos <span class="text-gradient">utilisateurs</span></h2>
+                <p>Découvrez les expériences réelles de la communauté PartageGo à travers le Canada.</p>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card animate">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">ML</div>
+                        <div class="testimonial-info">
+                            <h4>Marie-Louise D.</h4>
+                            <p>Montréal, QC</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"J'utilise PartageGo pour mes trajets Montréal-Québec chaque semaine. L'application est fluide, les conducteurs sont fiables et j'économise plus de 200$/mois !"</p>
+                </div>
+                
+                <div class="testimonial-card animate animate-delay-1">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">JT</div>
+                        <div class="testimonial-info">
+                            <h4>Jean-Thomas B.</h4>
+                            <p>Calgary, AB</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p>"En tant qu'étudiant, le covoiturage était essentiel. PartageGo a rendu ça simple et sécuritaire. Le support a même résolu un petit souci en 10 minutes chrono."</p>
+                </div>
+                
+                <div class="testimonial-card animate animate-delay-2">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">SK</div>
+                        <div class="testimonial-info">
+                            <h4>Sarah K.</h4>
+                            <p>Toronto, ON</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"La transparence sur les prix et la vérification des profils me rassurent totalement. En plus, l'offre 0$ de frais m'a permis de tester sans risque. Je recommande à 100% !"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Prêt à transformer vos trajets ?</h2>
+            <p>Rejoignez des milliers d'utilisateurs qui économisent temps et argent avec PartageGo. Inscription gratuite, sans engagement.</p>
+            <a href="#" class="btn">
+                <i class="fas fa-download"></i>
+                Télécharger l'application
+            </a>
+            <p style="margin-top: 20px; opacity: 0.8; font-size: 0.95rem;">
+                <i class="fas fa-mobile-alt"></i> Disponible sur iOS et Android • Web responsive
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-car-side"></i>
+                        </div>
+                        PartageGo
+                    </a>
+                    <p>La plateforme de covoiturage nouvelle génération au Canada. Simple, sécurisée, économique.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Plateforme</h4>
+                    <ul>
+                        <li><a href="#">Comment ça marche</a></li>
+                        <li><a href="#">Tarifs</a></li>
+                        <li><a href="#">Sécurité</a></li>
+                        <li><a href="#">Application mobile</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="#">À propos</a></li>
+                        <li><a href="#">Carrières</a></li>
+                        <li><a href="#">Presse</a></li>
+                        <li><a href="#">Investisseurs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Centre d'aide</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Confidentialité</a></li>
+                        <li><a href="#">Conditions d'utilisation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 PartageGo Inc. Tous droits réservés.</p>
+                <p style="margin-top: 8px;">
+                    <a href="#">Mentions légales</a> • 
+                    <a href="#">Politique de confidentialité</a> • 
+                    <a href="#">Gestion des cookies</a>
+                </p>
+                <p style="margin-top: 12px; font-size: 0.85rem; opacity: 0.7;">
+                    PartageGo est une plateforme de mise en relation. Les trajets sont effectués par des particuliers. 
+                    Conformité LPRPDE • PCI DSS • FINTRAC
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-times');
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Initialize animations
+        document.querySelectorAll('.animate').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Preload critical resources hint
+        if ('link' in document) {
+            const preload = document.createElement('link');
+            preload.rel = 'preload';
+            preload.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap';
+            preload.as = 'style';
+            document.head.appendChild(preload);
+        }
+    </script>
+
+</body>
+</html>
